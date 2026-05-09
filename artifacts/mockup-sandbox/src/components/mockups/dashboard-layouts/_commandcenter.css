@@ -1,0 +1,117 @@
+@import url('https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&display=swap');
+
+.cc-container {
+  --nav-bg: #0B1120;
+  --nav-fg: #94A3B8;
+  --nav-active: #E2E8F0;
+  --accent: #14B8A6;
+  --bg: #0F172A;
+  --card-bg: #1E293B;
+  --text: #F8FAFC;
+  --text-muted: #94A3B8;
+  --border: #334155;
+  --border-light: #475569;
+  
+  --status-completed: #10B981;
+  --status-pending: #F59E0B;
+  --status-inprogress: #3B82F6;
+  
+  --priority-critical: #EF4444;
+  --priority-high: #F97316;
+  --priority-medium: #EAB308;
+  --priority-low: #64748B;
+  
+  background-color: var(--bg);
+  color: var(--text);
+  font-family: ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Noto Sans", sans-serif, "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol", "Noto Color Emoji";
+}
+
+.cc-heading {
+  font-family: 'Space Grotesk', sans-serif;
+}
+
+.cc-number {
+  font-family: 'JetBrains Mono', monospace;
+}
+
+.cc-card {
+  background-color: var(--card-bg);
+  border: 1px solid var(--border);
+}
+
+.cc-sidebar {
+  background-color: var(--nav-bg);
+  border-right: 1px solid var(--border);
+}
+
+.cc-sidebar-item {
+  color: var(--nav-fg);
+  transition: all 0.2s;
+}
+
+.cc-sidebar-item:hover, .cc-sidebar-item.active {
+  color: var(--nav-active);
+  background-color: rgba(255, 255, 255, 0.05);
+}
+
+.cc-sidebar-item.active {
+  border-left: 2px solid var(--accent);
+}
+
+.cc-stat-tile {
+  position: relative;
+  overflow: hidden;
+}
+
+.cc-stat-tile::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 0;
+  bottom: 0;
+  width: 4px;
+  background-color: var(--accent);
+}
+
+.cc-stat-tile.stat-projects::before { background-color: var(--accent); }
+.cc-stat-tile.stat-tasks::before { background-color: var(--status-inprogress); }
+.cc-stat-tile.stat-completed::before { background-color: var(--status-completed); }
+.cc-stat-tile.stat-pending::before { background-color: var(--status-pending); }
+
+.cc-timeline-line {
+  position: absolute;
+  left: 11px;
+  top: 24px;
+  bottom: 0;
+  width: 2px;
+  background-color: var(--border);
+}
+
+.cc-timeline-dot {
+  position: relative;
+  z-index: 10;
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background-color: var(--card-bg);
+  border: 2px solid var(--border-light);
+}
+
+.cc-timeline-dot[data-status="Completed"] { border-color: var(--status-completed); }
+.cc-timeline-dot[data-status="Pending"] { border-color: var(--status-pending); }
+.cc-timeline-dot[data-status="In Progress"] { border-color: var(--status-inprogress); }
+
+.cc-progress-bar-bg {
+  background-color: var(--border);
+  height: 6px;
+  border-radius: 3px;
+  overflow: hidden;
+}
+
+.cc-progress-bar-fill {
+  height: 100%;
+  border-radius: 3px;
+}
